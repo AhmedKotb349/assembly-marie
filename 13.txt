@@ -1,0 +1,122 @@
+      INPUT            
+      SUBT One
+      STORE Count
+
+      CLEAR
+      STORE Index
+
+InputA, LOAD Index
+        SUBT Count
+        SKIPCOND 800
+        JUMP ReadA
+        JUMP StartInputB
+
+ReadA,  INPUT
+        STORE InputTemp
+
+        LOAD Index
+        ADD ABase
+        STORE TempAddr
+
+        LOAD InputTemp
+        STOREI TempAddr
+
+        LOAD Index
+        ADD One
+        STORE Index
+        JUMP InputA
+
+StartInputB, CLEAR
+             STORE Index
+
+InputB, LOAD Index
+        SUBT Count
+        SKIPCOND 800
+        JUMP ReadB
+        JUMP StartDotProduct
+
+ReadB,  INPUT
+        STORE InputTemp
+
+        LOAD Index
+        ADD BBase
+        STORE TempAddr
+
+        LOAD InputTemp
+        STOREI TempAddr
+
+        LOAD Index
+        ADD One
+        STORE Index
+        JUMP InputB
+
+StartDotProduct, CLEAR
+                 STORE Index
+                 CLEAR
+                 STORE Result
+
+DotLoop, LOAD Index
+         SUBT Count
+         SKIPCOND 800
+         JUMP CalcProduct
+         JUMP ShowResult
+
+CalcProduct, LOAD Index
+             ADD ABase
+             STORE TempAddr
+             LOADI TempAddr
+             STORE TempA
+
+             LOAD Index
+             ADD BBase
+             STORE TempAddr
+             LOADI TempAddr
+             STORE TempB
+
+             LOAD TempB
+             STORE Counter
+
+             CLEAR
+             STORE Product
+
+MultLoop, LOAD Counter
+          SKIPCOND 400
+          JUMP MultiplyStep
+          JUMP AddToResult
+
+MultiplyStep, LOAD Product
+              ADD TempA
+              STORE Product
+
+              LOAD Counter
+              SUBT One
+              STORE Counter
+              JUMP MultLoop
+
+AddToResult, LOAD Result
+             ADD Product
+             STORE Result
+
+             LOAD Index
+             ADD One
+             STORE Index
+             JUMP DotLoop
+
+ShowResult, LOAD Result
+            OUTPUT
+            HALT
+
+
+Count,       DEC 0
+Index,       DEC 0
+TempAddr,    DEC 0
+InputTemp,   DEC 0
+TempA,       DEC 0
+TempB,       DEC 0
+Counter,     DEC 0
+Product,     DEC 0
+Result,      DEC 0
+One,         DEC 1
+Zero,        DEC 0
+ABase,       DEC 200
+BBase,       DEC 300

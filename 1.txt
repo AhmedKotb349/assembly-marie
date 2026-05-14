@@ -1,0 +1,17 @@
+	INPUT
+	STORE X
+
+	INPUT
+	STORE Y
+
+	LOAD X
+	ADD Y
+	STORE Z
+
+	OUTPUT
+
+      HALT
+
+X, DEC 0
+Y, DEC 0
+Z, DEC 0

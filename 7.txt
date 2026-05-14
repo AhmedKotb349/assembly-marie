@@ -1,0 +1,95 @@
+	INPUT 
+	SUBT One
+	STORE Count
+
+	CLEAR
+	STORE Sum
+
+	CLEAR
+	STORE Index
+
+Loop, LOAD Index
+	  SUBT Count
+	  SKIPCOND 800       
+	  JUMP Input
+
+	  JUMP Result
+
+Input, INPUT            
+	   STORE Array
+
+	   LOAD Index
+	   ADD ArrayBase
+ 	   STORE TempAddr                
+
+	   LOAD Array
+	   STOREI TempAddr               
+
+	   LOAD Index
+	   ADD One
+	   STORE Index
+	   JUMP Loop
+
+Result, LOAD Zero
+	    STORE Index
+	    STORE Sum                    
+
+SumLoop, LOAD Index
+	     SUBT Count
+	     SKIPCOND 800                 
+		 JUMP SumIt
+
+		 JUMP OutputResult
+
+SumIt, LOAD Index
+	   ADD ArrayBase
+	   STORE TempAddr
+
+	   LOADI TempAddr
+	   ADD Sum
+	   STORE Sum
+
+	   LOAD Index
+	   ADD One
+	   STORE Index
+	   JUMP SumLoop
+
+OutputResult, LOAD Sum
+			  Store X
+
+			  LOAD Count
+			  ADD One
+			  STORE Y
+
+			  LOAD Zero
+			  STORE Avg
+
+AvgLoop, LOAD X
+	  	 SUBT Y
+	  	 SKIPCOND 000       
+	  	 JUMP Do
+
+END, LOAD Avg
+     OUTPUT
+	 
+   HALT
+
+Do, STORE X
+    LOAD Avg
+	ADD One
+	STORE Avg          
+
+   JUMP AvgLoop
+
+
+Count,      DEC 0
+Index,      DEC 0
+Sum,        DEC 0
+Array,      DEC 0
+TempAddr,   DEC 0
+One,        DEC 1
+Zero,       DEC 0
+ArrayBase,  DEC 200
+X, 			DEC 0
+Y, 			DEC 0
+Avg,		DEC 0

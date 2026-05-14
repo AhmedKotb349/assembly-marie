@@ -1,0 +1,32 @@
+	INPUT             
+	STORE X
+
+	INPUT              
+	STORE Y
+
+	LOAD Zero
+	STORE Result       
+
+	LOAD Y
+	STORE Count        
+
+Loop, LOAD Result
+	  ADD X
+	  STORE Result       
+
+	LOAD Count
+	SUBT One
+	STORE Count
+	SKIPCOND 400       
+	JUMP Loop
+
+	LOAD Result
+	OUTPUT
+ HALT
+
+X,       DEC 0
+Y,       DEC 0
+Result,  DEC 0
+Count,   DEC 0
+One,     DEC 1
+Zero,    DEC 0

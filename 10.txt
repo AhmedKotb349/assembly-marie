@@ -1,0 +1,81 @@
+	INPUT
+	STORE Count           
+
+	CLEAR
+	STORE Index
+	STORE Norm
+	STORE Array
+
+
+Loop, LOAD Index
+      SUBT Count
+      SKIPCOND 400       
+      JUMP Input
+      JUMP Result
+
+Input, INPUT
+       STORE Array
+
+       LOAD Index
+       ADD ArrayBase
+       STORE TempAddr
+
+       LOAD Array
+       STOREI TempAddr   
+
+       LOAD Index
+       ADD One
+       STORE Index
+       JUMP Loop
+
+
+Result, LOAD Zero
+        STORE Index
+        STORE Norm
+
+NormLoop, LOAD Index
+          SUBT Count
+          SKIPCOND 400         
+          JUMP AbsAndAdd
+          JUMP End
+
+AbsAndAdd, LOAD Index
+           ADD ArrayBase
+           STORE TempAddr
+
+           LOADI TempAddr
+           STORE Current
+
+          
+           LOAD Current
+           SKIPCOND 000         
+           JUMP AddIt
+
+           
+           CLEAR
+           SUBT Current
+           STORE Current
+
+AddIt, LOAD Norm
+       ADD Current
+       STORE Norm
+
+       LOAD Index
+       ADD One
+       STORE Index
+       JUMP NormLoop
+
+End, LOAD Norm
+     OUTPUT
+     HALT
+
+
+Count,       DEC 0
+Index,       DEC 0
+Array,       DEC 0
+TempAddr,    DEC 0
+One,         DEC 1
+Zero,        DEC 0
+ArrayBase,   DEC 200
+Current,     DEC 0
+Norm,        DEC 0

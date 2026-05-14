@@ -1,0 +1,121 @@
+     INPUT
+     SUBT One
+     STORE Count
+
+     CLEAR
+     STORE Index
+
+InputA, LOAD Index
+        SUBT Count
+        SKIPCOND 800
+        JUMP ReadA
+        JUMP InputB
+
+ReadA,  INPUT
+        STORE Array
+
+        LOAD Index
+        ADD ABase
+        STORE TempAddr
+
+        LOAD Array
+        STOREI TempAddr
+
+        LOAD Index
+        ADD One
+        STORE Index
+        JUMP InputA
+
+InputB, CLEAR
+        STORE Index
+
+InputBLoop, LOAD Index
+            SUBT Count
+            SKIPCOND 800
+            JUMP ReadB
+            JUMP AddArrays
+
+ReadB, INPUT
+       STORE Array
+
+       LOAD Index
+       ADD BBase
+       STORE TempAddr
+
+       LOAD Array
+       STOREI TempAddr
+
+       LOAD Index
+       ADD One
+       STORE Index
+       JUMP InputBLoop
+
+AddArrays, CLEAR
+           STORE Index
+
+AddLoop, LOAD Index
+         SUBT Count
+         SKIPCOND 800
+         JUMP AddStep
+         JUMP Output
+
+AddStep, LOAD Index
+         ADD ABase
+         STORE TempAddr
+         LOADI TempAddr
+         STORE TempA
+
+         LOAD Index
+         ADD BBase
+         STORE TempAddr
+         LOADI TempAddr
+         ADD TempA
+
+         STORE TempSum
+
+         LOAD Index
+         ADD CBase
+         STORE TempAddr
+         LOAD TempSum
+         STOREI TempAddr
+
+         LOAD Index
+         ADD One
+         STORE Index
+         JUMP AddLoop
+
+
+Output, CLEAR
+        STORE Index
+
+PrintLoop, LOAD Index
+           SUBT Count
+           SKIPCOND 800
+           JUMP PrintStep
+           JUMP Done
+
+PrintStep, LOAD Index
+           ADD CBase
+           STORE TempAddr
+           LOADI TempAddr
+           OUTPUT
+
+           LOAD Index
+           ADD One
+           STORE Index
+           JUMP PrintLoop
+
+Done, HALT
+
+
+Count,      DEC 0
+Index,      DEC 0
+Array,      DEC 0
+TempAddr,   DEC 0
+TempA,      DEC 0
+TempSum,    DEC 0
+One,        DEC 1
+Zero,       DEC 0
+ABase,      DEC 200
+BBase,      DEC 300
+CBase,      DEC 400

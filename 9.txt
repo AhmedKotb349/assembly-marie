@@ -1,0 +1,78 @@
+	INPUT
+	SUBT One
+	STORE Count         
+
+	CLEAR
+	STORE Index         
+
+Loop, LOAD Index
+      SUBT Count
+      SKIPCOND 800       
+      JUMP InputElement
+
+      JUMP FindMin
+
+InputElement, INPUT
+       		  STORE TempInput
+
+      		  LOAD Index
+       		  ADD ArrayBase
+       		  STORE TempAddr    
+
+       		  LOAD TempInput
+       		  STOREI TempAddr  
+
+      		  LOAD Index
+      		  ADD One
+      		  STORE Index
+       		  JUMP Loop
+
+
+FindMin, LOAD Zero
+         STORE Index
+
+         LOAD ArrayBase
+         LOADI ArrayBase     
+         STORE Min           
+
+MinLoop, LOAD Index
+         SUBT Count
+         SKIPCOND 800        
+         JUMP CheckNext
+
+         JUMP Done
+
+CheckNext, LOAD Index
+           ADD ArrayBase
+           STORE TempAddr
+
+           LOADI TempAddr
+           STORE TempInput   
+
+           LOAD TempInput
+           SUBT Min
+           SKIPCOND 000      
+           JUMP SkipUpdate
+
+           LOAD TempInput
+           STORE Min
+
+SkipUpdate, LOAD Index
+            ADD One
+            STORE Index
+            JUMP MinLoop
+
+Done, LOAD Min
+      OUTPUT
+	  
+      HALT
+
+
+Count,      DEC 0
+Index,      DEC 0
+Min,        DEC 0
+TempInput,  DEC 0
+TempAddr,   DEC 0
+One,        DEC 1
+Zero,       DEC 0
+ArrayBase,  DEC 200
